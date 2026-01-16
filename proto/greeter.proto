@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package greeter;
+
+option go_package = "./proto";
+
+// 定义服务
+service Greeter {
+  // 问候方法
+  rpc SayHello (HelloRequest) returns (HelloReply) {}
+
+  // 获取用户信息方法
+  rpc GetUser (UserRequest) returns (UserReply) {}
+}
+
+// 请求消息
+message HelloRequest {
+  string name = 1;
+}
+
+// 响应消息
+message HelloReply {
+  string message = 1;
+}
+
+// 用户请求消息
+message UserRequest {
+  int64 user_id = 1;
+}
+
+// 用户响应消息
+message UserReply {
+  int64 user_id = 1;
+  string name = 2;
+  string email = 3;
+}
